@@ -30,4 +30,5 @@ I'm a senior at the University of Delaware with a double major in marketing and 
 
 ## Contact
 
-- LinkedIn: (paste your LinkedIn link here, or delete this line)
+- LinkedIn: www.linkedin.com/in/connor-walkervb2
+- connorvb@udel.edu
