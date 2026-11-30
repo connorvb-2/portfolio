@@ -3,7 +3,7 @@
 **Marketing/Business Analytics student · Future data analyst**
 
 <!-- Mission 3: put your photo on the line below. -->
-<img width="100" height="480" alt="professional headshot" src="https://github.com/user-attachments/assets/ed194ba9-831b-46ca-a5a7-808025ffb050" />
+<img width="320" height="480" alt="professional headshot" src="https://github.com/user-attachments/assets/ed194ba9-831b-46ca-a5a7-808025ffb050" />
 
 
 ## About me
