@@ -11,7 +11,17 @@
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
 I'm a senior at the University of Delaware with a double major in marketing and business analytics. I am very detail oriented and can pick up new skills quickly.
 
+## My skills
 
+<!-- Mission 1: change each number. 1 = just starting, 5 = expert. -->
+
+| Skill | My level (1–5) |
+| --- | --- |
+| Excel | 4 |
+| Python | 3 |
+| Data visualization | 4 |
+| Machine learning | 2 |
+| Presenting to a team | 3 |
 
 ## My projects
 
