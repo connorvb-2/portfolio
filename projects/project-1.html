@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Connor Walker's customer churn prediction project using Python and machine learning.">
+  <title>Predicting Which Customers Will Leave | Connor Walker</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7f8fa;
+      color: #263445;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e6e9ee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #243b53;
+    }
+
+    .back-link {
+      color: #477ba7;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #244967;
+    }
+
+    /* Hero */
+    .hero {
+      background: #eaf0f6;
+      padding: 85px 0;
+    }
+
+    .eyebrow {
+      color: #477ba7;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 48px);
+      line-height: 1.2;
+      color: #243b53;
+      max-width: 750px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: #526477;
+      font-size: 17px;
+      max-width: 700px;
+    }
+
+    /* Main Content */
+    main {
+      padding: 65px 0;
+    }
+
+    .section-title {
+      font-size: 29px;
+      color: #243b53;
+      margin-bottom: 12px;
+    }
+
+    .section-line {
+      width: 48px;
+      height: 4px;
+      background: #6594b8;
+      border-radius: 5px;
+      margin-bottom: 30px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid #e5eaf0;
+      border-radius: 10px;
+      padding: 30px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(36, 59, 83, 0.09);
+    }
+
+    .card-label {
+      color: #6594b8;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .project-card h2 {
+      color: #243b53;
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: #526477;
+      font-size: 15px;
+    }
+
+    /* Tools */
+    .tools-card {
+      margin-top: 22px;
+      background: #ffffff;
+      border: 1px solid #e5eaf0;
+      border-radius: 10px;
+      padding: 30px;
+    }
+
+    .tools-card h2 {
+      color: #243b53;
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      background: #eaf0f6;
+      color: #315f85;
+      padding: 9px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid #d7e2ec;
+    }
+
+    /* Footer */
+    footer {
+      background: #243b53;
+      color: #dce5ed;
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+
+    /* Mobile */
+    @media (max-width: 700px) {
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      main {
+        padding: 45px 0;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card,
+      .tools-card {
+        padding: 23px;
+      }
+
+      .section-title {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="../index.html" class="back-link">
+          ← Back to my portfolio
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Project Introduction -->
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Data Analytics Project</div>
+
+      <h1>Predicting Which Customers Will Leave</h1>
+
+      <p>
+        Exploring customer churn patterns using a decision tree
+        model to identify customers who are likely to cancel
+        their wireless service.
+      </p>
+    </div>
+  </section>
+
+  <!-- Project Details -->
+  <main>
+    <div class="container">
+
+      <h2 class="section-title">Project Overview</h2>
+      <div class="section-line"></div>
+
+      <div class="project-grid">
+
+        <!-- Business Question -->
+        <article class="project-card">
+          <div class="card-label">01 / Business Question</div>
+          <h2>The Challenge</h2>
+          <p>
+            Which SignalBay Wireless customers are likely to cancel?
+          </p>
+        </article>
+
+        <!-- Data -->
+        <article class="project-card">
+          <div class="card-label">02 / The Data</div>
+          <h2>Customer Information</h2>
+          <p>
+            The project used 2,400 practice customers with information
+            about their contracts, monthly charges, and support calls.
+          </p>
+        </article>
+
+        <!-- What I Did -->
+        <article class="project-card">
+          <div class="card-label">03 / What I Did</div>
+          <h2>Building a Prediction Model</h2>
+          <p>
+            I trained a decision tree in Python to sort customers
+            into two categories: "stay" and "leave".
+          </p>
+        </article>
+
+        <!-- What I Found -->
+        <article class="project-card">
+          <div class="card-label">04 / What I Found</div>
+          <h2>Key Customer Patterns</h2>
+          <p>
+            Customers on month-to-month contracts who call support
+            often are the most likely to leave.
+          </p>
+        </article>
+
+        <!-- Why It Matters -->
+        <article class="project-card">
+          <div class="card-label">05 / Why It Matters</div>
+          <h2>Business Impact</h2>
+          <p>
+            The company can call these customers first and fix
+            their problems before they cancel.
+          </p>
+        </article>
+
+      </div>
+
+      <!-- Tools -->
+      <div class="tools-card">
+        <div class="card-label">06 / Technologies</div>
+        <h2>Tools & Technologies</h2>
+
+        <div class="skills-container">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">pandas</span>
+          <span class="skill-tag">scikit-learn</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Connor Walker | Professional Portfolio</p>
+  </footer>
+
+</body>
+</html>
