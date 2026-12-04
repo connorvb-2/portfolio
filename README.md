@@ -28,7 +28,7 @@ I'm a senior at the University of Delaware with a double major in marketing and 
 <!-- Mission 2: this link works once you create projects/project-1.md -->
 - [My first project](projects/project-1.md)
 - [My second project](projects/project-2.md)
-- [My Clustering project](projects/Project 5.ipynb)
+- [My Clustering project](projects/Project-5.ipynb)
 
 ## Contact
 
