@@ -1,0 +1,641 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Connor Walker - Marketing and Business Analytics student pursuing a career in data analytics.">
+  <title>Connor Walker | Data Analytics Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7f8fa;
+      color: #263445;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* Navigation */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e6e9ee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #243b53;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    nav ul a {
+      font-size: 14px;
+      color: #526477;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover {
+      color: #3975a8;
+    }
+
+    /* Hero */
+    .hero {
+      background: #eaf0f6;
+      padding: 95px 0;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+
+    .hero-text {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      color: #477ba7;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 58px);
+      line-height: 1.15;
+      color: #243b53;
+      margin-bottom: 15px;
+    }
+
+    .hero h2 {
+      font-size: 21px;
+      font-weight: 500;
+      color: #526477;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      color: #526477;
+      max-width: 550px;
+    }
+
+    .profile-photo {
+      width: 245px;
+      height: 245px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 7px solid #ffffff;
+      box-shadow: 0 8px 30px rgba(36, 59, 83, 0.12);
+      flex-shrink: 0;
+    }
+
+    .button {
+      display: inline-block;
+      background: #315f85;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 6px;
+      margin-top: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .button:hover {
+      background: #244967;
+    }
+
+    /* General Sections */
+    section {
+      padding: 75px 0;
+    }
+
+    section:nth-of-type(even) {
+      background: #ffffff;
+    }
+
+    .section-title {
+      font-size: 29px;
+      color: #243b53;
+      margin-bottom: 12px;
+    }
+
+    .section-line {
+      width: 48px;
+      height: 4px;
+      background: #6594b8;
+      border-radius: 5px;
+      margin-bottom: 30px;
+    }
+
+    .about-text {
+      max-width: 850px;
+      color: #526477;
+      font-size: 16px;
+    }
+
+    /* Experience */
+    .experience-item {
+      border-left: 3px solid #8baec9;
+      padding: 5px 0 25px 25px;
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .experience-item::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 9px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #477ba7;
+    }
+
+    .experience-item h3 {
+      font-size: 19px;
+      color: #243b53;
+    }
+
+    .company {
+      color: #477ba7;
+      font-weight: 600;
+      margin: 3px 0;
+    }
+
+    .date {
+      font-size: 13px;
+      color: #8996a4;
+      margin-bottom: 12px;
+    }
+
+    .experience-item ul {
+      padding-left: 20px;
+      color: #526477;
+    }
+
+    .experience-item li {
+      margin-bottom: 6px;
+    }
+
+    /* Education */
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .education-card {
+      background: #f7f9fb;
+      border: 1px solid #e5eaf0;
+      border-radius: 9px;
+      padding: 25px;
+    }
+
+    .education-card h3 {
+      color: #243b53;
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .education-card p {
+      color: #526477;
+      font-size: 14px;
+    }
+
+    .education-card .highlight {
+      color: #477ba7;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* Skills */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      background: #eaf0f6;
+      color: #315f85;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid #d7e2ec;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      display: block;
+      background: #ffffff;
+      border: 1px solid #e5eaf0;
+      border-radius: 10px;
+      padding: 30px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(36, 59, 83, 0.09);
+    }
+
+    .project-number {
+      color: #6594b8;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      color: #243b53;
+      font-size: 21px;
+      margin: 12px 0;
+    }
+
+    .project-card p {
+      color: #526477;
+      font-size: 14px;
+    }
+
+    .project-link {
+      display: inline-block;
+      color: #477ba7;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+
+    /* Contact */
+    .contact-section {
+      text-align: center;
+      background: #eaf0f6 !important;
+    }
+
+    .contact-section .section-line {
+      margin: 0 auto 25px;
+    }
+
+    .contact-section p {
+      color: #526477;
+      margin-bottom: 15px;
+    }
+
+    .linkedin-link {
+      display: inline-block;
+      color: #315f85;
+      font-weight: 700;
+      font-size: 16px;
+      border-bottom: 2px solid #8baec9;
+      padding-bottom: 3px;
+    }
+
+    .linkedin-link:hover {
+      color: #244967;
+    }
+
+    /* Footer */
+    footer {
+      background: #243b53;
+      color: #dce5ed;
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+        padding: 15px 0;
+      }
+
+      nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 18px;
+      }
+
+      nav ul a {
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+      }
+
+      .hero p {
+        margin: auto;
+      }
+
+      .profile-photo {
+        width: 190px;
+        height: 190px;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .education-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">Connor Walker</a>
+
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Home -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+
+        <div class="hero-text">
+          <div class="eyebrow">Welcome to my portfolio</div>
+
+          <h1>Connor Walker</h1>
+
+          <h2>Marketing & Business Analytics Student | Aspiring Data Analyst</h2>
+
+          <p>
+            Motivated and detail-oriented undergraduate at the University
+            of Delaware, passionate about combining analytical insights
+            with creative problem-solving to support impactful business decisions.
+          </p>
+
+          <a href="#projects" class="button">Explore My Projects</a>
+        </div>
+
+        <img
+          class="profile-photo"
+          src="https://github.com/user-attachments/assets/ed194ba9-831b-46ca-a5a7-808025ffb050"
+          alt="Connor Walker profile photo"
+        >
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+
+      <p class="about-text">
+        I am a Marketing and Business Analytics undergraduate at the
+        University of Delaware, recognized on the Dean's List for academic
+        excellence. I bring a strong work ethic, collaborative mindset,
+        and growing technical proficiency in data analysis. As a fast
+        learner who adapts quickly to new tools and challenges, I am
+        passionate about using analytical insights and creative
+        problem-solving to drive business decisions.
+      </p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+
+      <div class="experience-item">
+        <h3>Business Marketing Consultant (Student Project)</h3>
+        <div class="company">Rock Bottom Roasters | University of Delaware</div>
+        <div class="date">October – November 2025</div>
+
+        <ul>
+          <li>
+            Collaborated with a student team to analyze and propose
+            solutions for a real-world business challenge.
+          </li>
+          <li>
+            Conducted market research and presented actionable insights
+            to the owners of Rock Bottom Roasters.
+          </li>
+        </ul>
+      </div>
+
+      <div class="experience-item">
+        <h3>Customer Service Associate</h3>
+        <div class="company">Atlantic Theaters | Lewes, DE</div>
+        <div class="date">June – August 2025</div>
+
+        <ul>
+          <li>
+            Delivered exceptional customer service in a fast-paced
+            entertainment environment.
+          </li>
+          <li>
+            Managed ticketing, concessions, and guest inquiries to
+            enhance customer satisfaction.
+          </li>
+          <li>
+            Reviewed films after screenings to provide informed
+            recommendations and prepare for upcoming showings.
+          </li>
+        </ul>
+      </div>
+
+      <div class="experience-item">
+        <h3>Lifeguard</h3>
+        <div class="company">Sun Outdoors Campground | Long Neck, DE</div>
+        <div class="date">May 2021 – August 2023</div>
+
+        <ul>
+          <li>
+            Ensured swimmer safety and enforced pool rules across
+            three consecutive summer seasons.
+          </li>
+          <li>Maintained cleanliness and safety of pool facilities.</li>
+          <li>
+            Collaborated with team members to respond to emergencies
+            and provide first aid.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="section-line"></div>
+
+      <div class="education-grid">
+
+        <div class="education-card">
+          <h3>University of Delaware</h3>
+          <p>Newark, Delaware</p>
+          <p>Bachelor of Science in Marketing & Business Analytics</p>
+          <p class="highlight">GPA: 3.55 | Dean's List (2 Years)</p>
+          <p>Expected Graduation: May 2027</p>
+        </div>
+
+        <div class="education-card">
+          <h3>Sussex Academy</h3>
+          <p>Georgetown, Delaware</p>
+          <p>High School Diploma</p>
+          <p class="highlight">GPA: 3.99</p>
+          <p>Graduated: 2023</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="section-line"></div>
+
+      <div class="skills-container">
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">PivotTables</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">Excel Charts</span>
+        <span class="skill-tag">Business Analytics</span>
+        <span class="skill-tag">Market Research</span>
+        <span class="skill-tag">Teamwork</span>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Problem-Solving</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">My Projects</h2>
+      <div class="section-line"></div>
+
+      <div class="projects-grid">
+
+        <a href="projects/project-1.html" class="project-card">
+          <span class="project-number">Project 01</span>
+          <h3>My First Project</h3>
+          <p>Explore my first project and its work.</p>
+          <span class="project-link">View Project →</span>
+        </a>
+
+        <a href="projects/project-2.html" class="project-card">
+          <span class="project-number">Project 02</span>
+          <h3>My Second Project</h3>
+          <p>Explore my second project and its work.</p>
+          <span class="project-link">View Project →</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="section-line"></div>
+
+      <p>Connect with me professionally on LinkedIn.</p>
+
+      <a
+        class="linkedin-link"
+        href="https://www.linkedin.com/in/connor-walkervb2"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Connect on LinkedIn →
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Connor Walker | Professional Portfolio</p>
+  </footer>
+
+</body>
+</html>
